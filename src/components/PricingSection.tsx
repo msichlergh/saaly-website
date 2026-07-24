@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState, type ComponentType, type KeyboardEvent } from "react";
 
 import {
@@ -20,6 +21,7 @@ import {
   WorkspaceIcon,
   type IconProps,
 } from "@/components/icons";
+import { cta } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import type { BillingPeriod, PricingPlan } from "@/types/saaly";
 
@@ -32,6 +34,9 @@ interface PlanFeature {
 /** A `PricingPlan` whose feature strings carry the glyph that precedes them. */
 type PricingPlanEntry = Omit<PricingPlan, "features"> & {
   features: readonly PlanFeature[];
+  /** The shared `PricingPlan` shape has no href; the three CTAs split across
+   *  the site's two targets — the waitlist for both trials, the demo for sales. */
+  ctaHref: string;
 };
 
 /* The live toggle could not be actuated (the page's event loop was frozen), so
@@ -44,6 +49,7 @@ const PLANS: readonly PricingPlanEntry[] = [
     priceYearly: "$0",
     description: "For individuals and early-stage.",
     ctaLabel: "Start for free",
+    ctaHref: cta.startForFree,
     features: [
       { Icon: AiAssistantIcon, label: "Basic AI assistant" },
       { Icon: WorkflowIcon, label: "Limited workflows" },
@@ -61,6 +67,7 @@ const PLANS: readonly PricingPlanEntry[] = [
     priceYearly: "$23",
     description: "For growing teams and workflows.",
     ctaLabel: "Start free trial",
+    ctaHref: cta.startForFree,
     features: [
       { Icon: AiAssistantIcon, label: "Advanced AI assistant" },
       { Icon: WorkflowIcon, label: "Unlimited workflows" },
@@ -78,6 +85,7 @@ const PLANS: readonly PricingPlanEntry[] = [
     isCustomPrice: true,
     description: "For large teams require more control.",
     ctaLabel: "Contact sales",
+    ctaHref: cta.bookDemo,
     features: [
       { Icon: CheckAllIcon, label: "Everything in Pro" },
       { Icon: WorkflowIcon, label: "Advanced automation logic" },
@@ -125,6 +133,37 @@ const HEADING_CLASS = cn(
   "text-[28px] leading-[33.6px] tracking-[-0.56px]",
   "md:text-[36px] md:leading-[43.2px] md:tracking-[-0.72px]",
 );
+
+/**
+ * `/pricing` opens on this block, so the same copy is its page headline rather
+ * than a section heading: promoted to `h1` and to the hero type ramp the
+ * homepage hero uses (32 -> 36 -> 48px).
+ *
+ * The 620px cap is a judgement call, not a measurement — the live page's own
+ * value was not captured. It holds the headline to two lines at 48px.
+ */
+const HERO_HEADING_CLASS = cn(
+  "max-w-[620px] font-heading font-medium text-ink",
+  "text-[32px] leading-[38.4px] tracking-[-0.64px]",
+  "md:text-[36px] md:leading-[43.2px] md:tracking-[-0.72px]",
+  "lg:text-[48px] lg:leading-[57.6px] lg:tracking-[-1.92px]",
+);
+
+/**
+ * `section` is the homepage block and stays the default, byte for byte.
+ * `hero` is the /pricing page opener.
+ */
+export type PricingVariant = "section" | "hero";
+
+const HEADING_TAG: Record<PricingVariant, "h1" | "h2"> = {
+  section: "h2",
+  hero: "h1",
+};
+
+const HEADING_CLASS_FOR: Record<PricingVariant, string> = {
+  section: HEADING_CLASS,
+  hero: HERO_HEADING_CLASS,
+};
 
 const LEAD_CLASS = "max-w-[520px] text-[16px] leading-[25.6px] text-muted-ink";
 
@@ -245,9 +284,9 @@ function PlanColumn({
 
         <p className={PLAN_DESCRIPTION_CLASS}>{plan.description}</p>
 
-        <a href="#" className={CTA_CLASS}>
+        <Link href={plan.ctaHref} className={CTA_CLASS}>
           {plan.ctaLabel}
-        </a>
+        </Link>
 
         <ul className={FEATURE_LIST_CLASS}>
           {plan.features.map(({ Icon, label }) => (
@@ -262,9 +301,15 @@ function PlanColumn({
   );
 }
 
-export function PricingSection() {
+interface PricingSectionProps {
+  /** Defaults to `section`, the homepage rendering. */
+  variant?: PricingVariant;
+}
+
+export function PricingSection({ variant = "section" }: PricingSectionProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [period, setPeriod] = useState<BillingPeriod>("monthly");
+  const Heading = HEADING_TAG[variant];
 
   /* Roving-tabindex arrow handling for the radiogroup: with two options every
      arrow key lands on the other one. */
@@ -290,9 +335,9 @@ export function PricingSection() {
       <div className="px-6 md:px-12 xl:px-24">
         <div className="mx-auto flex w-full max-w-[1233px] flex-col gap-[60px] pt-20">
           <header className={HEADER_CLASS}>
-            <h2 className={HEADING_CLASS}>
+            <Heading className={HEADING_CLASS_FOR[variant]}>
               Simple &amp; transparent pricing for every stage
-            </h2>
+            </Heading>
             <p className={LEAD_CLASS}>
               Choose a plan that fits your workflow, scale operations, and
               unlock more power as your business grows.

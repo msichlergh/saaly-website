@@ -1,12 +1,14 @@
 import type { ComponentType } from "react";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { SaalyMark } from "@/components/Logo";
+import { routes } from "@/lib/routes";
 import {
   SocialInstagramIcon,
   SocialLinkedInIcon,
+  SocialThreadsIcon,
   SocialXIcon,
-  SocialYouTubeIcon,
   type IconProps,
 } from "@/components/icons";
 import { cn } from "@/lib/utils";
@@ -32,28 +34,32 @@ const FOOTER_COLUMNS: readonly FooterNavColumn[] = [
   {
     title: "Company",
     links: [
-      { label: "About", href: "#" },
-      { label: "Pricing", href: "#" },
-      { label: "Blog", href: "#" },
-      { label: "Career", href: "#", badge: "Hiring" },
-      { label: "Changelog", href: "#" },
+      { label: "About", href: routes.about },
+      { label: "Pricing", href: routes.pricing },
+      { label: "Blog", href: routes.blog },
+      { label: "Career", href: routes.career, badge: "Hiring" },
+      { label: "Changelog", href: routes.changelog },
     ],
   },
   {
     title: "Legal",
     links: [
-      { label: "Privacy policy", href: "#" },
-      { label: "Terms of Service", href: "#" },
-      { label: "Cookies policy", href: "#" },
+      { label: "Privacy policy", href: routes.legal.privacy },
+      { label: "Terms of Service", href: routes.legal.terms },
+      { label: "Cookies policy", href: routes.legal.cookies },
     ],
   },
 ];
 
+/* Off-site profiles, in the live footer's order. The template ships bare
+   platform homepages rather than real Saaly profiles, so these are the actual
+   targets, not placeholders of ours. The fourth platform is Threads, not
+   YouTube — confirmed by pairing each URL with its icon in the served HTML. */
 const SOCIAL_LINKS: readonly SocialLink[] = [
-  { label: "X", href: "#", Icon: SocialXIcon },
-  { label: "LinkedIn", href: "#", Icon: SocialLinkedInIcon },
-  { label: "Instagram", href: "#", Icon: SocialInstagramIcon },
-  { label: "YouTube", href: "#", Icon: SocialYouTubeIcon },
+  { label: "LinkedIn", href: "https://www.linkedin.com/", Icon: SocialLinkedInIcon },
+  { label: "X", href: "https://x.com/", Icon: SocialXIcon },
+  { label: "Instagram", href: "https://www.instagram.com/", Icon: SocialInstagramIcon },
+  { label: "Threads", href: "https://www.threads.com/", Icon: SocialThreadsIcon },
 ];
 
 /* The live newsletter posts to a Framer form endpoint we deliberately do not
@@ -157,10 +163,10 @@ export function SiteFooter() {
           <div className={TOP_ROW_CLASS}>
             <div className={BRAND_CLASS}>
               <div className="flex flex-col gap-3">
-                <a href="#" className={WORDMARK_LINK_CLASS}>
+                <Link href={routes.home} className={WORDMARK_LINK_CLASS}>
                   <SaalyMark className="size-5" />
                   <span className={WORDMARK_CLASS}>Saaly</span>
-                </a>
+                </Link>
                 <p className={TAGLINE_CLASS}>
                   Build, automate, and scale your business with AI everything in
                   one platform.
@@ -198,12 +204,12 @@ export function SiteFooter() {
                   <ul className="flex flex-col">
                     {column.links.map((link) => (
                       <li key={link.label}>
-                        <a href={link.href} className={COLUMN_LINK_CLASS}>
+                        <Link href={link.href} className={COLUMN_LINK_CLASS}>
                           {link.label}
                           {link.badge ? (
                             <span className={BADGE_CLASS}>{link.badge}</span>
                           ) : null}
-                        </a>
+                        </Link>
                       </li>
                     ))}
                   </ul>
@@ -219,7 +225,13 @@ export function SiteFooter() {
             <ul className={SOCIAL_LIST_CLASS}>
               {SOCIAL_LINKS.map(({ label, href, Icon }) => (
                 <li key={label}>
-                  <a href={href} aria-label={label} className={SOCIAL_LINK_CLASS}>
+                  <a
+                    href={href}
+                    aria-label={label}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={SOCIAL_LINK_CLASS}
+                  >
                     <Icon className={SOCIAL_ICON_CLASS} />
                   </a>
                 </li>

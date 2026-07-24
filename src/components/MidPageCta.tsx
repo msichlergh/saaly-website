@@ -1,5 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 
+import { cta } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 const IMAGE_SRC = "/images/cta/laptop-dashboard.png";
@@ -62,9 +64,9 @@ export function MidPageCta() {
               </p>
             </div>
 
-            <a href="#" className={CTA_CLASS}>
+            <Link href={cta.startForFree} className={CTA_CLASS}>
               Start for free
-            </a>
+            </Link>
           </header>
 
           <div className={PANEL_CLASS}>

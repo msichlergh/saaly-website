@@ -39,10 +39,14 @@ const NAMES = {
   1728846516: "Infrastructure",
   650073895: "Minus",
   465907804: "Plus",
-  4033599021: "SocialX",
-  1688045918: "SocialLinkedIn",
+  // Verified by proximity in the served HTML: each social URL sits ~630 chars
+  // before its icon reference, in this order.
+  // linkedin.com -> 4033599021, x.com -> 1688045918,
+  // instagram.com -> 942143898, threads.com -> 3242964309
+  4033599021: "SocialLinkedIn",
+  1688045918: "SocialX",
   942143898: "SocialInstagram",
-  3242964309: "SocialYouTube",
+  3242964309: "SocialThreads",
 };
 
 const res = await fetch(PAGE, {

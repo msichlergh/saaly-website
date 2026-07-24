@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import {
   useCallback,
@@ -12,6 +13,7 @@ import {
 } from "react";
 
 import { PlayIcon } from "@/components/icons";
+import { cta } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import type { HeroTab } from "@/types/saaly";
 
@@ -163,10 +165,10 @@ export function HeroSection() {
         <div className="mx-auto flex w-full max-w-[1233px] flex-col">
           {/* ---------------------------------------------------------- copy */}
           <div className="flex flex-col items-center gap-4">
-            <a
-              href="#"
-              className="mb-2 flex items-center rounded-[30px] bg-line p-px outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-            >
+            {/* Not a link. The live pill carries no href — checked against the
+                served HTML, there is no anchor anywhere around this element.
+                The chevron is decoration, so this stays a plain <div>. */}
+            <div className="mb-2 flex items-center rounded-[30px] bg-line p-px">
               <div className="flex items-center gap-1.5 rounded-[30px] bg-white py-1 pr-3.5 pl-4">
                 <span className="text-[12px]/[18px] font-medium text-ink">
                   Meet the faster workflow, now with AI
@@ -177,7 +179,7 @@ export function HeroSection() {
                   className="size-3 shrink-0 text-ink"
                 />
               </div>
-            </a>
+            </div>
 
             <h1 className="max-w-[580px] text-center text-[32px]/[38.4px] font-medium tracking-[-0.64px] text-ink md:text-[36px]/[43.2px] md:tracking-[-0.72px] lg:text-[48px]/[57.6px] lg:tracking-[-1.92px]">
               Build, launch &amp; scale your business with AI
@@ -189,14 +191,14 @@ export function HeroSection() {
             </p>
 
             <div className="flex w-full max-w-[320px] flex-col gap-3 md:w-auto md:max-w-none md:flex-row">
-              <a
-                href="#"
+              <Link
+                href={cta.startForFree}
                 className={cn(CTA_BASE, "bg-near-black px-4 py-2 text-white")}
               >
                 Start for free
-              </a>
-              <a
-                href="#"
+              </Link>
+              <Link
+                href={cta.bookDemo}
                 className={cn(
                   CTA_BASE,
                   "gap-1.5 border border-line bg-white py-2 pr-4 pl-3 text-ink",
@@ -204,7 +206,7 @@ export function HeroSection() {
               >
                 <PlayIcon filled className="size-4 shrink-0" />
                 Watch demo
-              </a>
+              </Link>
             </div>
           </div>
 

@@ -1,5 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 
+import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import type { Feature } from "@/types/saaly";
 
@@ -20,7 +22,7 @@ const FEATURES: readonly FeatureRow[] = [
       "Context retention",
     ],
     ctaLabel: "Explore product",
-    ctaHref: "#",
+    ctaHref: routes.product.aiAssistant,
     image: "/images/features/ai-assistant.png",
     alt: "Screenshot of the help page for David, displaying FAQs and support options for user assistance.",
   },
@@ -33,7 +35,7 @@ const FEATURES: readonly FeatureRow[] = [
       "Cross-tool integration logic",
     ],
     ctaLabel: "Explore product",
-    ctaHref: "#",
+    ctaHref: routes.product.intelligentAutomation,
     image: "/images/features/intelligent-automation.png",
     alt: "Screenshot showing the steps to create a new task in a project management application interface.",
   },
@@ -46,7 +48,7 @@ const FEATURES: readonly FeatureRow[] = [
       "Data aggregation engine",
     ],
     ctaLabel: "Explore product",
-    ctaHref: "#",
+    ctaHref: routes.product.realTimeInsights,
     image: "/images/features/real-time-insights.png",
     alt: "Screenshot of a performance tracking app displaying key metrics and analytics for a company's financial performance.",
   },
@@ -59,7 +61,7 @@ const FEATURES: readonly FeatureRow[] = [
       "Task & workflow management",
     ],
     ctaLabel: "Explore product",
-    ctaHref: "#",
+    ctaHref: routes.product.teamCollaboration,
     image: "/images/features/team-collaboration.png",
     alt: "Diagram illustrating individuals linked to a project, showcasing their roles and connections within the team structure.",
   },
@@ -148,9 +150,9 @@ function FeatureRowBlock({
           ))}
         </ul>
 
-        <a href={feature.ctaHref} className={CTA_CLASS}>
+        <Link href={feature.ctaHref} className={CTA_CLASS}>
           {feature.ctaLabel}
-        </a>
+        </Link>
       </div>
     </div>
   );

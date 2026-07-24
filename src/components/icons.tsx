@@ -189,7 +189,7 @@ export function ApiIcon({ filled, ...props }: IconProps) {
   );
 }
 
-export function SocialLinkedInIcon({ filled, ...props }: IconProps) {
+export function SocialXIcon({ filled, ...props }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -280,7 +280,7 @@ export function CheckAllIcon({ filled, ...props }: IconProps) {
   );
 }
 
-export function SocialYouTubeIcon({ filled, ...props }: IconProps) {
+export function SocialThreadsIcon({ filled, ...props }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -345,7 +345,7 @@ export function DashboardIcon({ filled, ...props }: IconProps) {
   );
 }
 
-export function SocialXIcon({ filled, ...props }: IconProps) {
+export function SocialLinkedInIcon({ filled, ...props }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
